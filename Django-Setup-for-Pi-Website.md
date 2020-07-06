@@ -78,17 +78,19 @@ add:
         WSGIScriptAlias / /home/pi/[project_folder]/[app_directory]/wsgi.py  
 
 >NOTE:: Be sure that wsgi is installed, the following can be ran to double check if it is installed “sudo a2enmod wsgi”. If this isn’t done correctly you will observe errors when starting the apache2 server. 
-2. Then the access should be given to the needed paths and files: chmod g+w ~/dvds/db.sqlite3
-        chmod g+w ~/dvds	
-        sudo chown :www-data db.sqlite3
-        sudo chown :www-data ~/dvds   
-3. Now when you start the server the default site should now be your django site:   
-        sudo service apache2 restart 
-4. For access from other systems on the same network you will have to add names to the ALLOWED_HOSTS list in the settings.py file:    
+2. Then the access should be given to the needed paths and files:   
+        `chmod g+w ~/dvds/db.sqlite3`   
+        `chmod g+w ~/dvds`   
+        `sudo chown :www-data db.sqlite3`   
+        `sudo chown :www-data ~/dvds`     
+3. Now when you start the server the default site should now be your django site:    
+        `sudo service apache2 restart`
+4. For access from other systems on the same network you will have to add names to the ALLOWED_HOSTS list in the settings.py file:    
 
-         ALLOWED_HOSTS = [ ‘raspberrypi’, ‘specific_ip_address_if_needed’, etc. ]     
+        `ALLOWED_HOSTS = [ ‘raspberrypi’, ‘specific_ip_address_if_needed’, etc.]`  
 >NOTE:: If you have issues you can check the error log vim /var/log/apache2/error.log. The last line should explicitly describe errors should you have any. 
-5. Restart the server for the pi: sudo service apache2 restart
+5. Restart the server for the pi:   
+       `sudo service apache2 restart`
 
 6. Due to the RPi.GPIO library user restrictions, in most cases to make changes to the GPIO pins would require root user access (using sudo to run scripts). However, while running over a network connection via apache2 access will be required to control via the browser. Apache2 is ran as user "www-data". So to give that "user" access, the following command can be ran in the terminal:   
         `sudo www-data adduser gpio`   
