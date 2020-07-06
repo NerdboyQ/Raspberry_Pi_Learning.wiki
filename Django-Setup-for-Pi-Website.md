@@ -4,6 +4,7 @@
 * djangorestframework [python]
 * pandas [python]
 * virtualenv [python]
+* opencv-contrib-python v4.1.0.25 [python]
 * vim [linux]
 * apache2 [linux]
 * apache2-dev [linux]
