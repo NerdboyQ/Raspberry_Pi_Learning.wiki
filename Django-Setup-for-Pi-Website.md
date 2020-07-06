@@ -85,3 +85,8 @@ add:
          ALLOWED_HOSTS = [ ‘raspberrypi’, ‘specific_ip_address_if_needed’, etc. ]     
 >NOTE:: If you have issues you can check the error log vim /var/log/apache2/error.log. The last line should explicitly describe errors should you have any. 
 5. Restart the server for the pi: sudo service apache2 restart
+
+6. Due to the RPi.GPIO library user restrictions, in most cases to make changes to the GPIO pins would require root user access (using sudo to run scripts). However, while running over a network connection via apache2 access will be required to control via the browser. Apache2 is ran as user "www-data". So to give that "user" access, the following command can be ran in the terminal:   
+        `sudo www-data adduser gpio`   
+
+>NOTE::Then the pi needs to be rebooted for the changes to take effect.
