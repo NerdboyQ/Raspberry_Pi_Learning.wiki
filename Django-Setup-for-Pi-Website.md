@@ -5,7 +5,7 @@
 * pandas [python]
 * virtualenv [python]
 * opencv-contrib-python v4.1.0.25 [python] 
->NOTE:: At the date of development, newer version had issues importing successfully.
+>NOTE:: At the date of development, newer versions had issues importing successfully.
 * imutils [python]
 * RPi.GPIO [python]
 * vim [linux]
