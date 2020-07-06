@@ -5,6 +5,8 @@
 * pandas [python]
 * virtualenv [python]
 * opencv-contrib-python v4.1.0.25 [python]
+* imutils [python]
+* RPi.GPIO [python]
 * vim [linux]
 * apache2 [linux]
 * apache2-dev [linux]
