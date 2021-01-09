@@ -10,5 +10,8 @@
    * 8GB Micro SD or greater
 * You will need your own laptop/desktop w/ an SD Card Port, or adapter, to configure the SD Card. 
 
+## Example References:
+* [Browser Interface for Tello Control](https://www.youtube.com/watch?v=lSgVZr4KdZM)
+
 ## Setup
-[Networking Setup Tutorial](https://www.youtube.com/watch?v=cIsddY4SKgA&t=603s)
+* [Networking Setup Tutorial](https://www.youtube.com/watch?v=cIsddY4SKgA&t=603s)
