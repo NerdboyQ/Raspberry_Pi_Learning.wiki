@@ -14,4 +14,10 @@
 * [Browser Interface for Tello Control](https://www.youtube.com/watch?v=lSgVZr4KdZM)
 
 ## Setup
+* installations
+   * python 3.7x [Python Site](http://www.python.org/downloads) _(or higher)_
+   * python installation command   
+     `pip install djitellopy`
+   * system installs   
+     `sudo apt-get install libatlas-base-dev`
 * [Networking Setup Tutorial](https://www.youtube.com/watch?v=cIsddY4SKgA&t=603s)
