@@ -33,7 +33,7 @@
 6. Using `sudo raspi-config` the wifi settings can be setup with the specific home network you have.
 
 #### Python PIP 
-Follow the (PIP Install)[https://www.raspberrypi.org/documentation/linux/software/python.md] for Raspberry Pi OS Lite as it is not included by default with the non-Desktop OS versions. 
+Follow the [PIP Install](https://www.raspberrypi.org/documentation/linux/software/python.md) for Raspberry Pi OS Lite as it is not included by default with the non-Desktop OS versions. 
 
 #### Kiosk Setup
 1. Run the following commands:   
