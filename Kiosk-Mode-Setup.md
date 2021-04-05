@@ -67,3 +67,4 @@
 
 3. To start the browser you can use the following command:   
    `startx`  
+4. To go back into terminal mode press `CTRL+ALT+F2` on the keyboard.
