@@ -65,6 +65,16 @@
 
    > NOTE : To change the startup site change the text between the single quotes under the Chromium Experience parameters line.
 
-3. To start the browser you can use the following command:   
+3. To setup autologin in console mode: go into `sudo raspi-config` and going to **System Options>Boot / Auto Login>Console Autologin**   
+4. To auto start in kiosk mode edit the bash_profile file : `sudo vim ~/.bash_profile` and adding the following lines:   
+   ```   
+   # auto login to the first terminal instance and then run the startx command
+   [[ -z $DISPLAY && $XDG_VTNR -eq 1 ]] && startx  
+   ```
+5. To start the browser you can use the following command:   
    `startx`  
-4. To go back into terminal mode press `CTRL+ALT+F2` on the keyboard.
+   > NOTE : There was an issue starting this remotely via an SSH connection, so an alias <br>   
+            was created in `~/.bashrc` to attempt the command remotely by adding the following line <br>   
+            `alias runkiosk='startx'`
+6. To go back into terminal mode press `CTRL+ALT+F2` on the keyboard.
+7. To go back into kiosk mode press `CTRL+ALT+F1` on the keyboard.
