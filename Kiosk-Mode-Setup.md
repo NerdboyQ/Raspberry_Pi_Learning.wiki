@@ -32,12 +32,40 @@
 5. Connect the keyboard to the Pi, and connect the display/screen using the HDMI cable, and then power the pi using the power supply.
 6. Using `sudo raspi-config` the wifi settings can be setup with the specific home network you have.
 
+#### Extended Wifi Setup   
+> NOTE : In some instances users have issues setting up wifi. So here are manual steps to set it up   
+1. Start the menu setup with:   
+`sudo raspi-config`   
+2. Then go to **Localisation Options>WLAN Country** and set the appropriate country for your region.
+
+3. Open the wpa file to set your home/office network and password:
+`sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`   
+ 
+   then paste in the following w/ your network credentials then save your updates:
+   ```
+   ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+   update_config=1
+   country=US
+
+   network={
+      ssid="YourWifiNetworkName"
+      psk="YourWifiNetworkPassword"
+   }
+   ```
+
+4. Finally enter the command below to apply the wifi settings:   
+   `wpa_cli -i wlan0 reconfigure`
+
+5. To get your ipaddress for your pi, enter the following:   
+   `ifconfig wlan0`
+
 #### Python PIP 
 Follow the [PIP Install](https://www.raspberrypi.org/documentation/linux/software/python.md) for Raspberry Pi OS Lite as it is not included by default with the non-Desktop OS versions. 
 
 #### Kiosk Setup
 1. Run the following commands:   
-   `sudo apt-get install updates`  
+   `sudo apt-get install update`    
+   `sudo apt-get install upgrade`  
    `sudo apt-get install vim` 
    `sudo apt-get install --no-install-recommends xserver-xorg x11-xserver-utils xinit openbox`   
    `sudo apt-get install --no-install-recommends chromium-browser`   
