@@ -89,7 +89,7 @@ Follow the [PIP Install](https://www.raspberrypi.org/documentation/linux/softwar
 
    ## Chromium Experience parameters ---------------------------
    # removes address bar and sets the starting site to open to google
-   chromium-browser --disable-infobars --kiosk 'https://www.google.com/'
+   chromium-browser --start-fullscreen --disable-infobars --kiosk 'https://www.google.com/'
 
    #==============================================================
    ```
