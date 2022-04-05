@@ -66,9 +66,9 @@ Follow the [PIP Install](https://www.raspberrypi.org/documentation/linux/softwar
 1. Run the following commands:   
    `sudo apt-get install update`    
    `sudo apt-get install upgrade`  
-   `sudo apt-get install vim` 
-   `sudo apt-get install --no-install-recommends xserver-xorg x11-xserver-utils xinit openbox`   
-   `sudo apt-get install --no-install-recommends chromium-browser`   
+   `sudo apt-get install vim`   
+   `sudo apt-get install --no-install-recommends xserver-xorg x11-xserver-utils xinit openbox`      
+   `sudo apt-get install --no-install-recommends chromium-browser`     
    > NOTE : Be sure to confirm all prompts with _'yes'_
 2. Edit the openbox autostart file using vim:
    `sudo vim /etc/xdg/openbox/autostart`   
