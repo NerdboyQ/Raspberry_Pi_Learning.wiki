@@ -8,4 +8,23 @@ general programming practice.
 ```
 framebuffer_width=1900
 framebuffer_height=1024
-```
+```   
+
+## Map Network Drive
+
+1. Install samba & samba-common-bin   
+   `sudo apt-get install samba samba-common-bin`   
+2. After that is successfull, the samba config file will need to be update (create a backup just in case):   
+   `cp /etc/samba/smb.conf /etc/samba/smb.old`
+   `vim /etc/samba/smb.conf`
+3. In the config file under Authentication enter the following:   
+   a. Set the security to the user level   
+   `security = user`   
+   b. Under "Share Definitions" change read only parameter:     
+   `read only = no`   
+   c. save and close      
+4. Set the network password:   
+   `sudo smbpasswd -a pi`   
+   > NOTE: Enter the password when prompted.
+5. Reboot he pi to register the changes:    
+   `sudo reboot now`
