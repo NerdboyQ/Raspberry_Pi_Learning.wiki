@@ -1,6 +1,6 @@
 # Python Bluetooth Setup 
 Be sure, to run the system installations first:   
-`sudo apt-get install libbluetooth-dev libboost-python-dev libboost-thread-dev libglib2.0-dev python-dev`
+`sudo apt-get install libbluetooth-dev libboost-python-dev libboost-thread-dev libglib2.0-dev python3-dev`
 
 >_NOTE : This has been tested and validated w/ the Raspberry Pi 3 B+ model, specifically using python3.7_
 
