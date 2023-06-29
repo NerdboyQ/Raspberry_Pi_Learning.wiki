@@ -1,4 +1,6 @@
 # Python Bluetooth Setup 
+Be sure, to run the system installations first:   
+`sudo apt-get install libbluetooth-dev libboost-python-dev libboost-thread-dev libglib2.0-dev python-dev`
 
 >_NOTE : This has been tested and validated w/ the Raspberry Pi 3 B+ model, specifically using python3.7_
 
@@ -6,13 +8,14 @@
     `python 3.7 -m pip install pybluez`
 > NOTE : This will only allow simple python programming for bluetooth classic, but not BLE (bluetooth Low Energy Devices)
 2. Run the following install command:  
-`sudo apt-get install libbluetooth-dev`   
+`sudo apt-get install libbluetooth-dev libreadline-dev`   
 > NOTE : As of the current date _(July 30, 2020)_ there is an issue with the BLE portion of the pybluez library, so this must be installed before the necessary additional python libraries can be installed. 
 3. Install gattlib:
 ```
-pip3 download gattlib
+sudo pip3 download gattlib
 ```
-> NOTE : The next few lines will depend on what version is downloaded after the previous command. Be sure to do a quick `ls` to make sure you enter the correct version in the commands that follow.
+> NOTE : The next few lines will depend on what version is downloaded after the previous command. Be sure to do a quick `ls` to make sure you enter the correct version in the commands that follow.   
+`ls /usr/lib/arm-linux-gnueabihf | grep boost_python`
 ```
 tar xvzf ./gattlib-0.20200122.tar.gz
 cd gattlib-0.20200122/
@@ -20,7 +23,7 @@ sed -ie 's/boost_python-py37/boost_python-py3/' setup.py
 ```
 > NOTE: If you are using a different version of python 3, be sure to specify it correctly in the path seen in the command above.
 ```
-pip3 install .
+sudo pip3 install .
 ```   
 
 4. Normally accessing the Bluetooth stack is reserved for root; to allow non-root access to the Bluetooth stack we can give Python 3 and hcitool the missing capabilities to access the Bluetooth stack.:
@@ -50,4 +53,22 @@ devices = service.discover(2)
 
 for address, name in devices.items():
     print("name: {}, address: {}".format(name, address))
+```
+**Update: June 29, 2023**   
+> NOTE : I have been having issues installing gattlib on python3.10, making it possible to use the BLE (Bluetooth Low Energy) functionality for PyBluez. So I am using the Bleak module for the BLE side.
+
+After the steps above (if gattlib install fails), install Bleak:
+`sudo python -m pip install bleak`
+
+The following code should work in a test file:
+```
+import asyncio
+from bleak import BleakScanner
+
+async def main():
+    devices = await BleakScanner.discover()
+    for d in devices:
+        print(d)
+
+asyncio.run(main())
 ```
