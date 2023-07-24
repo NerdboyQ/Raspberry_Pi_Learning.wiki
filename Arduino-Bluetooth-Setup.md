@@ -19,10 +19,25 @@ The major difference between these models is that HC05 is a "Classic" Bluetooth 
 3. Once in AT Mode, open the arduino IDE's serial monitor and set the baud rate to 38400 (default baudrate) and the output to "Both NL & CR". Type in "AT" to the message area of the serial moniter and hit the "Enter" key to send the message. The BT Module should respond with "OK".   
    > NOTE : There is something weird about the timing of these serial port settings. Be sure to follow this order as you will not get a response if the serial monitor hasn't registered the changes.    
 4. The following commands can be used to configure the BT module:
-   #### READ:   
-   - AT+NAME   
-   - AT+UART   
-   - AT+PSWD   
+   #### READ:
+      _// Check the connection._   
+      AT   
+      _// See default name_   
+      AT+NAME   
+      _// Wee default address_   
+      AT+ADDR   
+      _// See version_   
+      AT+VERSION   
+      _// See baudrate_   
+      AT+UART   
+      _// See role of bt module(1=master/0=slave)_   
+      AT+ROLE   
+      _// Reset and exit AT mode_   
+      AT+RESET   
+      _// Restore factory settings_   
+      AT+ORGL   
+      _// see default password_   
+      AT+PSWD  
    #### WRITE   
    - AT+NAME=SomeName   
    - AT+UART=9600,0,0
